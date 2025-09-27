@@ -1,28 +1,39 @@
-let firstCard = 10
-let secondCard = 4
-let sum = firstCard + secondCard
-let hasBlackJack = false
-let isAlive = true
-let message = ""
+let firstCard = 10;
+let secondCard = 4;
+// 1. Create a new array - cards - that contains firstCard and secondCard
+let cards = [firstCard, secondCard];
+let sum = firstCard + secondCard;
+let hasBlackJack = false;
+let isAlive = true;
+let message = "";
+let messageEl = document.getElementById("message-el");
+let sumEl = document.getElementById("sum-el");
+let cardsEl = document.getElementById("cards-el");
 
-// 2. Create a startGame() function. Move the conditional
-// below (line 11-20) inside the body of the function.
+function startGame() {
+    renderGame();
+}
 
-function startGame(){
-    // if less than or equal to 20 -> "Do you want to draw a new card? 🙂"
-    // else if exactly 21 -> "Wohoo! You've got Blackjack! 🥳"
-    // else -> "You're out of the game! 😭"
-    if (sum <= 20){
-        console.log("Do you want to draw a new card? 🙂");
-    }else if (sum === 20){
-        console.log("Wohoo! You've got Blackjack! 🥳");
+function renderGame() {
+    cardsEl.textContent = "Cards: " + cards[0] + " " + cards[1] ;
+    sumEl.textContent = "Sum: " + sum;
+    if (sum <= 20) {
+        message = "Do you want to draw a new card?";
+    } else if (sum === 21) {
+        message = "You've got Blackjack!";
         hasBlackJack = true;
-    }else {
-        console.log("You're out of the game! 😭");
+    } else {
+        message = "You're out of the game!";
         isAlive = false;
     }
+    messageEl.textContent = message;
+}
 
-    console.log(message);
+
+function newCard() {
+    cards.push(6);
+    sum += cards[cards.length - 1];
+    renderGame();
 }
 
 
@@ -55,7 +66,4 @@ if (age < 21){
 }
 // if less than 21 -> "You can not enter the club!"
 // else            -> "Welcome!"
-/
-
-
-
+*/
